@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Générateur de répliques</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 60px;
+}
+
+select, button {
+    padding: 10px;
+    font-size: 16px;
+    margin: 5px;
+}
+
+.phrase {
+    margin-top: 30px;
+    font-size: 22px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Générateur de répliques</h1>
+
+<select id="categorie">
+    <option value="">-- Choisir une catégorie --</option>
+    <option value="menaces">Menaces</option>
+    <option value="confessions">Confessions</option>
+    <option value="mensonges">Mensonges</option>
+    <option value="twists">Twists</option>
+</select>
+
+<button onclick="generer()">Générer</button>
+
+<div class="phrase" id="phrase"></div>
+
+<script>
+// =========================
+// BANQUES
+// =========================
+
+const banques = {
+    menaces: [
+        "Tu ne comprends pas encore dans quoi tu t'es embarqué.",
+        "La prochaine fois, je ne raterai pas.",
+        "Si tu parles, tout le monde tombe.",
+        "Tu viens d’ouvrir une porte que tu ne refermeras pas.",
+        "Je peux faire disparaître plus que des preuves.",
+        "Recule. Dernier avertissement.",
+        "Il te reste une nuit.",
+        "Ne m’oblige pas à aller plus loin.",
+        "Chaque seconde joue contre toi.",
+        "Tu aurais dû rester en dehors de ça."
+    ],
+
+    confessions: [
+        "Oui… c’est moi.",
+        "Je voulais que ça s’arrête.",
+        "Je n’avais plus le choix.",
+        "Je pensais survivre avec ce secret.",
+        "Ce n’était pas prévu comme ça.",
+        "J’ai menti pour protéger quelqu’un.",
+        "Je revois son visage chaque nuit.",
+        "Je savais depuis le début.",
+        "J’ai essayé d’arrêter.",
+        "Si je parle, je suis mort."
+    ],
+
+    mensonges: [
+        "Je n’étais pas là.",
+        "Tu te trompes de personne.",
+        "Je ne la connais pas.",
+        "Pourquoi j’aurais fait ça?",
+        "On me piège.",
+        "Je veux aider, mais je ne sais rien.",
+        "C’est la première fois que j’entends ça.",
+        "Quelqu’un a utilisé mon nom.",
+        "Vous perdez votre temps.",
+        "Je n’ai rien à cacher."
+    ],
+
+    twists: [
+        "Le coupable a appelé la police.",
+        "Ce n’est pas le bon frère.",
+        "La victime est vivante.",
+        "Le dossier a été modifié.",
+        "Ton partenaire savait.",
+        "Ce n’était pas un accident.",
+        "On t’observe depuis le début.",
+        "La preuve est fausse.",
+        "Il n’y a jamais eu de témoin.",
+        "Tu fais partie du plan."
+    ]
+};
+
+// =========================
+
+function generer() {
+    const cat = document.getElementById("categorie").value;
+    const zone = document.getElementById("phrase");
+
+    if (!cat || !banques[cat]) {
+        zone.innerText = "Choisis une catégorie.";
+        return;
+    }
+
+    const liste = banques[cat];
+    const phrase = liste[Math.floor(Math.random() * liste.length)];
+
+    zone.innerText = "« " + phrase + " »";
+}
+</script>
+
+</body>
+</html>
